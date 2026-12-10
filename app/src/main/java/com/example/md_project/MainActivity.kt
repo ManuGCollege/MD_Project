@@ -37,9 +37,9 @@ class MainActivity : ComponentActivity() {
 fun NavigationScreen(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
 
-    // for all screens
-    var plants by remember { mutableStateOf(listOf("Monstera", "Basil", "fern")) }
-    var selectedPlant by remember { mutableStateOf("") }
+    // shared state for all screens: the user's plants and the plant that was tapped
+    var plants by remember { mutableStateOf(samplePlants) }
+    var selectedPlant by remember { mutableStateOf<Plant?>(null) }
 
     NavHost(navController = navController, startDestination = "dashboard", modifier = modifier) {
         composable("dashboard") {
@@ -52,11 +52,11 @@ fun NavigationScreen(modifier: Modifier = Modifier) {
         composable("add") {
             AddPlantScreen(
                 navController = navController,
-                onSave = { name -> plants = plants + name } //add plant to the end of the list
+                onSave = { plant -> plants = plants + plant } // add plant to the end of the list
             )
         }
         composable("plant") {
-            PlantScreen(plantName = selectedPlant)
+            PlantScreen(plant = selectedPlant)
         }
     }
 }
